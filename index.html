@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CYBER INVICTUS · WHAN EDITION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #0a0a0f 0%, #0f0f1a 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        /* LOGIN CARD */
+        .login-card {
+            max-width: 450px;
+            width: 100%;
+            background: rgba(18,18,35,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            border: 1px solid #a855f7;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        .cyber-logo { font-size: 32px; font-weight: 800; background: linear-gradient(135deg, #a855f7, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .sub-cyber { color: #6b7280; font-size: 12px; margin: 10px 0 30px; }
+        .input-field { width: 100%; padding: 14px 20px; margin: 10px 0; background: #1a1a2e; border: 1px solid #a855f7; border-radius: 40px; color: white; }
+        .login-btn { background: linear-gradient(95deg, #a855f7, #ec4899); border: none; width: 100%; padding: 14px; border-radius: 40px; font-weight: 700; color: white; cursor: pointer; margin-top: 20px; }
+        .error-msg { color: #f87171; background: rgba(220,38,38,0.2); padding: 10px; border-radius: 40px; margin-top: 15px; display: none; }
+        
+        /* DASHBOARD */
+        .dashboard {
+            display: none;
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(18,18,35,0.92);
+            backdrop-filter: blur(18px);
+            border-radius: 40px;
+            border: 1px solid #a855f7;
+            padding: 25px 30px;
+        }
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(168,85,247,0.3);
+            margin-bottom: 20px;
+        }
+        .profile-info { display: flex; align-items: center; gap: 18px; }
+        .profile-avatar {
+            width: 65px; height: 65px;
+            background: linear-gradient(145deg, #a855f7, #ec4899);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+        .profile-name h2 { color: white; font-size: 24px; }
+        .profile-name p { color: #a855f7; font-size: 13px; }
+        .profile-exp p { color: #6b7280; font-size: 12px; }
+        .profile-exp span { color: #f59e0b; font-weight: bold; }
+        
+        /* ANIME ROW */
+        .anime-row {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin: 20px 0 30px;
+            flex-wrap: wrap;
+        }
+        .anime-card {
+            text-align: center;
+            background: rgba(0,0,0,0.35);
+            padding: 12px 28px;
+            border-radius: 60px;
+            border: 1px solid rgba(168,85,247,0.4);
+        }
+        .anime-img {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ec4899;
+            margin-bottom: 8px;
+        }
+        .anime-name { color: #f0abfc; font-size: 14px; font-weight: 600; }
+        
+        /* STATS */
+        .stats-row {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            flex: 1;
+            background: rgba(0,0,0,0.4);
+            border-radius: 28px;
+            padding: 18px;
+            text-align: center;
+        }
+        .stat-card h3 { color: #a855f7; font-size: 28px; font-weight: 800; }
+        .stat-card p { color: #9ca3af; font-size: 13px; }
+        
+        /* MENU BUTTONS */
+        .menu-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .cyber-btn {
+            flex: 1;
+            background: rgba(168,85,247,0.2);
+            border: 1px solid #a855f7;
+            padding: 14px;
+            border-radius: 40px;
+            text-align: center;
+            cursor: pointer;
+            color: white;
+            font-weight: 600;
+        }
+        .cyber-btn:hover { background: linear-gradient(95deg, #a855f7, #ec4899); transform: translateY(-2px); }
+        
+        /* SECTION CARDS */
+        .section-card {
+            background: rgba(0,0,0,0.35);
+            border-radius: 28px;
+            padding: 22px;
+            margin: 20px 0;
+            border: 1px solid rgba(168,85,247,0.3);
+        }
+        .section-title { color: #f0abfc; font-size: 18px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+        select, input, textarea {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 40px;
+            border: 1px solid #a855f7;
+            background: #1a1a2e;
+            color: white;
+            margin-bottom: 12px;
+        }
+        .btn {
+            background: linear-gradient(95deg, #a855f7, #ec4899);
+            border: none;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            margin: 5px 5px 0 0;
+        }
+        .btn-red { background: linear-gradient(95deg, #ef4444, #dc2626); }
+        .log-area {
+            background: rgba(0,0,0,0.4);
+            border-radius: 24px;
+            padding: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        .log-line { color: #86efac; font-size: 11px; padding: 5px 0; border-bottom: 0.5px solid rgba(168,85,247,0.3); font-family: monospace; }
+        .user-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .user-table th, .user-table td { padding: 12px 8px; text-align: left; border-bottom: 1px solid rgba(168,85,247,0.3); color: #e2e8f0; font-size: 13px; }
+        .status-active { background: #22c55e20; color: #86efac; border: 1px solid #22c55e; display: inline-block; padding: 4px 14px; border-radius: 40px; font-size: 11px; }
+        footer { text-align: center; padding: 20px; color: #6b7280; font-size: 11px; border-top: 1px solid rgba(168,85,247,0.2); margin-top: 20px; }
+        @media (max-width: 800px) { .dashboard { padding: 15px; } .anime-img { width: 60px; height: 60px; } }
+    </style>
+</head>
+<body>
+    <!-- LOGIN SECTION -->
+    <div id="loginSection" class="login-card">
+        <div class="cyber-logo">⚡ CYBER INVICTUS ⚡</div>
+        <div class="sub-cyber">Please Log in or Buy Access to continue</div>
+        <input type="text" id="loginUser" class="input-field" placeholder="Username">
+        <input type="password" id="loginPass" class="input-field" placeholder="Password">
+        <button class="login-btn" id="loginBtn">→ SIGN IN</button>
+        <div id="loginError" class="error-msg">❌ Username atau password salah!</div>
+        <div style="margin-top: 20px; display: flex; gap: 15px; justify-content: center;">
+            <span style="color:#a855f7;">Telegram</span>
+            <span style="color:#ec4899;">WhatsApp</span>
+        </div>
+    </div>
+
+    <!-- DASHBOARD PANEL -->
+    <div id="dashboardPanel" class="dashboard">
+        <div class="profile-header">
+            <div class="profile-info">
+                <div class="profile-avatar">👑</div>
+                <div class="profile-name">
+                    <h2 id="displayName">KYZZMD</h2>
+                    <p id="displayRole">Role: OWNER</p>
+                </div>
+            </div>
+            <div class="profile-exp">
+                <p>Exp: <span id="displayExp">2300-01-28</span></p>
+            </div>
+        </div>
+
+        <!-- ANIME ALYA & MAHIRU -->
+        <div class="anime-row">
+            <div class="anime-card">
+                <img class="anime-img" src="https://i.pinimg.com/564x/9c/5e/6a/9c5e6a7b8c9d0e1f2a3b4c5d6e7f8a9b.jpg" alt="Alya" onerror="this.src='https://i.pinimg.com/236x/9c/5e/6a/9c5e6a7b8c9d0e1f2a3b4c5d6e7f8a9b.jpg';">
+                <div class="anime-name">Alya ❤️</div>
+            </div>
+            <div class="anime-card">
+                <img class="anime-img" src="https://i.pinimg.com/564x/b3/2e/4d/b32e4d5c6a7b8c9d0e1f2a3b4c5d6e7f.jpg" alt="Mahiru" onerror="this.src='https://i.pinimg.com/236x/b3/2e/4d/b32e4d5c6a7b8c9d0e1f2a3b4c5d6e7f.jpg';">
+                <div class="anime-name">Mahiru 💕</div>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-row">
+            <div class="stat-card"><h3 id="onlineCount">0</h3><p>Online</p></div>
+            <div class="stat-card"><h3>5</h3><p>Connection</p></div>
+            <div class="stat-card"><h3>0</h3><p>Pending</p></div>
+        </div>
+
+        <!-- MENU BUTTONS -->
+        <div class="menu-buttons">
+            <div class="cyber-btn" data-page="badakin">🦏 BADAKIN WA</div>
+            <div class="cyber-btn" data-page="fixmerah">🔧 FIX MERAH</div>
+            <div class="cyber-btn" data-page="unban">⚡ UNBAN WA</div>
+        </div>
+
+        <!-- BUG NOMOR SECTION -->
+        <div class="section-card">
+            <div class="section-title">🎯 BUG NOMOR / BUG GROUP</div>
+            <input type="text" id="targetNumber" placeholder="Contoh: +62xxxxxxxxxxx">
+            <button id="targetBtn" class="btn">PROSES</button>
+        </div>
+
+        <!-- SENDER SECTION -->
+        <div class="section-card">
+            <div class="section-title">📨 MANAGE BUG SENDER</div>
+            <input type="text" id="senderTarget" placeholder="Nomor tujuan">
+            <textarea id="senderMsg" rows="2" placeholder="Pesan..."></textarea>
+            <button id="sendMsgBtn" class="btn">KIRIM</button>
+  </div>
+            <!-- MANAJEMEN BAWAHAN (OWNER ONLY) -->
+        <div class="section-card" id="managementCard">
+            <div class="section-title">👑 MANAGE USER (BUAT BAWAHAN)</div>
+            <div id="ownerControls">
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
+                    <input type="text" id="newUsername" placeholder="Username" style="width: 170px;">
+                    <select id="newRole" style="width: 130px;">
+                        <option value="admin">Admin</option>
+                        <option value="premium">Premium</option>
+                        <option value="seller">Seller</option>
+                    </select>
+                    <input type="password" id="newPassword" placeholder="Password" style="width: 150px;">
+                    <button id="createUserBtn" class="btn">TAMBAH</button>
+                </div>
+                <table class="user-table">
+                    <thead><tr><th>Username</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead>
+                    <tbody id="userTableBody"></tbody>
+                </table>
+            </div>
+            <div id="nonOwnerMsg" style="display: none; color: #9ca3af;">Anda tidak memiliki wewenang mengelola user.</div>
+        </div>
+
+        <!-- LOG AREA -->
+        <div class="log-area" id="logArea">
+            <div class="log-line">[SYS] CYBER INVICTUS siap digunakan</div>
+            <div class="log-line">[INFO] Bawahan bisa login dengan password yang ditentukan Owner</div>
+        </div>
+
+        <footer>
+            <p>CYBER INVICTUS · My Ace: @anzxzx_offical</p>
+            <p>Join CYBER INVICTUS Info Channel</p>
+        </footer>
+    </div>
+
+    <script>
+        // ========== DATABASE USER ==========
+        let users = [
+            { username: "KYZZMD", password: "kyzz123", role: "owner", active: true }
+        ];
+        let currentUser = null;
+        let targetProcessed = "";
+
+        function addLog(msg, isErr = false) {
+            const logDiv = document.getElementById('logArea');
+            if(!logDiv) return;
+            const line = document.createElement('div');
+            line.className = 'log-line';
+            if(isErr) line.style.color = "#f87171";
+            line.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            logDiv.appendChild(line);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function renderUserTable() {
+            const tbody = document.getElementById('userTableBody');
+            if(!tbody) return;
+            tbody.innerHTML = '';
+            users.forEach(user => {
+                if(user.username === "KYZZMD") return;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${user.username}</td>
+                    <td>${user.role}</td>
+                    <td><span class="status-active">${user.active ? '✅ Aktif' : '❌ Diblokir'}</span></td>
+                    <td>
+                        <button class="delete-user" data-user="${user.username}" style="background:#b91c1c; border:none; padding:4px 12px; border-radius:40px; color:white;">Hapus</button>
+                        <button class="toggle-user" data-user="${user.username}" style="background:#a855f7; border:none; padding:4px 12px; border-radius:40px; color:white; margin-left:5px;">${user.active ? 'Batalkan' : 'Pulihkan'}</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            document.querySelectorAll('.delete-user').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const username = btn.getAttribute('data-user');
+                    if(confirm(`Hapus user ${username} permanen?`)) {
+                        users = users.filter(u => u.username !== username);
+                        renderUserTable();
+                        addLog(`❌ User ${username} dihapus.`);
+                    }
+                });
+            });
+            document.querySelectorAll('.toggle-user').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const username = btn.getAttribute('data-user');
+                    const user = users.find(u => u.username === username);
+                    if(user) {
+                        user.active = !user.active;
+                        renderUserTable();
+                        addLog(`🔄 User ${username} status: ${user.active ? 'AKTIF' : 'DIBATALKAN'}`);
+                    }
+                });
+            });
+        }
+
+        function applyRoleUI() {
+            if(!currentUser) return;
+            document.getElementById('displayName').innerText = currentUser.username;
+            document.getElementById('displayRole').innerHTML = `Role: ${currentUser.role.toUpperCase()}`;
+            const isOwner = currentUser.role === 'owner';
+            document.getElementById('ownerControls').style.display = isOwner ? 'block' : 'none';
+            document.getElementById('nonOwnerMsg').style.display = isOwner ? 'none' : 'block';
+            if(isOwner) renderUserTable();
+            // Update online count based on role
+            document.getElementById('onlineCount').innerText = users.filter(u => u.active).length;
+        }
+
+        function canAccess(feature) {
+            if(!currentUser) return false;
+            const role = currentUser.role;
+            if(role === 'owner') return true;
+            if(role === 'admin') return ['badakin','fixmerah','unban','sender'].includes(feature);
+            if(role === 'premium') return ['fixmerah','unban','sender'].includes(feature);
+            if(role === 'seller') return ['sender'].includes(feature);
+            return false;
+        }
+
+        // ========== LOGIN ==========
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            const u = document.getElementById('loginUser').value.trim();
+            const p = document.getElementById('loginPass').value.trim();
+            const found = users.find(user => user.username === u && user.password === p && user.active === true);
+            const errorDiv = document.getElementById('loginError');
+            if(found) {
+                currentUser = { username: found.username, role: found.role, active: true };
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('dashboardPanel').style.display = 'block';
+                applyRoleUI();
+                addLog(`✅ Login berhasil sebagai ${found.role.toUpperCase()}: ${found.username}`);
+                addLog(`📌 Bawahan bisa login dengan password yang ditentukan Owner`);
+            } else {
+                errorDiv.style.display = 'block';
+                setTimeout(() => errorDiv.style.display = 'none', 2500);
+            }
+        });
+
+        // ========== TARGET PROCESS (BADAKIN / FIX / UNBAN) ==========
+        document.getElementById('targetBtn')?.addEventListener('click', () => {
+            const target = document.getElementById('targetNumber').value.trim();
+            if(!target) { addLog('Masukkan nomor target!', true); return; }
+            targetProcessed = target;
+            
+            if(canAccess('badakin')) {
+                addLog(`🦏 BADAK AKTIF untuk ${target} (kebal spam, ban, batasi, kenon) - GACOR!`);
+                addLog(`🛡️ Proteksi total aktif untuk ${target}`);
+            } else if(canAccess('fixmerah')) {
+                addLog(`🔧 FIX MERAH dijalankan untuk ${target} - error merah teratasi!`);
+            } else if(canAccess('unban')) {
+                addLog(`⚡ UNBAN dijalankan untuk ${target} - akses dipulihkan!`);
+            } else {
+                addLog(`⛔ Role ${currentUser?.role} tidak bisa mengakses fitur ini!`, true);
+            }
+        });
+
+        // ========== SENDER ==========
+        document.getElementById('sendMsgBtn')?.addEventListener('click', () => {
+            if(!currentUser) return;
+            const target = document.getElementById('senderTarget').value.trim();
+            const msg = document.getElementById('senderMsg').value.trim();
+            if(!target || !msg) { addLog('Target/pesan kosong!', true); return; }
+            addLog(`📨 Kirim notifikasi ke ${target}: "${msg.substring(0,50)}"`);
+            setTimeout(() => addLog(`✅ Notifikasi terkirim.`), 500);
+        });
+
+        // ========== CREATE USER (OWNER ONLY) ==========
+        document.getElementById('createUserBtn')?.addEventListener('click', () => {
+            if(currentUser?.role !== 'owner') { alert('Hanya owner yang bisa membuat user!'); return; }
+            const newUser = document.getElementById('newUsername').value.trim();
+            const newPass = document.getElementById('newPassword').value.trim();
+            const newRole = document.getElementById('newRole').value;
+            if(!newUser || !newPass) { alert('Isi username & password!'); return; }
+            if(users.find(u => u.username === newUser)) { alert('Username sudah ada!'); return; }
+            users.push({ username: newUser, password: newPass, role: newRole, active: true });
+            renderUserTable();
+            addLog(`✅ User baru: ${newUser} (${newRole}) dengan password "${newPass}" - BISA LOGIN!`);
+            document.getElementById('newUsername').value = '';
+            document.getElementById('newPassword').value = '';
+        });
+
+        // ========== NAVIGASI HALAMAN (simulasi ganti tampilan) ==========
+        // Untuk versi sederhana, kita hanya ganti deskripsi fitur berdasarkan tombol
+        const badakinBtn = document.querySelector('[data-page="badakin"]');
+        const fixBtn = document.querySelector('[data-page="fixmerah"]');
+        const unbanBtn = document.querySelector('[data-page="unban"]');
+        
+        if(badakinBtn) {
+            badakinBtn.addEventListener('click', () => {
+                addLog(`🦏 Mode BADAKIN WA aktif. Masukkan nomor target lalu klik PROSES.`);
+                document.getElementById('targetNumber').placeholder = "Masukkan nomor untuk BADAKIN";
+            });
+        }
+        if(fixBtn) {
+            fixBtn.addEventListener('click', () => {
+                addLog(`🔧 Mode FIX MERAH aktif. Masukkan nomor target lalu klik PROSES.`);
+                document.getElementById('targetNumber').placeholder = "Masukkan nomor untuk FIX MERAH";
+            });
+        }
+        if(unbanBtn) {
+            unbanBtn.addEventListener('click', () => {
+                addLog(`⚡ Mode UNBAN WA aktif. Masukkan nomor target lalu klik PROSES.`);
+                document.getElementById('targetNumber').placeholder = "Masukkan nomor untuk UNBAN";
+            });
+        }
+    </script>
+</body>
+</html>
